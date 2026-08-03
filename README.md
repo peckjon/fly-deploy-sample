@@ -20,6 +20,7 @@ Dockerfile        # node:20-slim
 fly.toml          # scale-to-zero http_service
 runlocal.sh       # npm install + node --watch
 deploy.sh         # preflight + optional secret sync + fly deploy
+teardown.sh       # destroy the app (with confirmation)
 .env.example      # copy to .env (nothing required for the sample)
 ```
 
@@ -67,6 +68,15 @@ array, then:
 
 Only whitelisted keys are pushed to `flyctl secrets` — this prevents leaking
 unrelated environment variables. **Never commit your real `.env`.**
+
+## Tear down
+
+The app is stateless, so removing it just destroys the app and its machines:
+
+```bash
+./teardown.sh          # warns, then asks you to type the app name to confirm
+./teardown.sh --yes    # skip the confirmation (CI)
+```
 
 ## How the pieces fit
 
