@@ -2,7 +2,7 @@
 # Run the sample app locally.
 #
 # Idempotent: installs deps if missing, and starts the server with --watch
-# for auto-reload. No database, no migrations.
+# for auto-reload. Creates a local SQLite file (./data/app.db) on first run.
 #
 # Usage:
 #   ./runlocal.sh            # default: http://localhost:8000

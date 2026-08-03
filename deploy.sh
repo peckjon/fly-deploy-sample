@@ -26,7 +26,6 @@ done
 # is ignored so we never leak unrelated env vars. This sample has none by
 # default — add your own keys here as the app grows.
 PUSH_KEYS=(
-  GREETING
 )
 
 # --- preflight -------------------------------------------------------------
@@ -59,6 +58,23 @@ if ! flyctl apps list 2>/dev/null | awk '{print $1}' | grep -qx "$APP_NAME"; the
     y|Y) flyctl apps create "$APP_NAME" ;;
     *)   echo "Aborted."; exit 1 ;;
   esac
+fi
+
+# The SQLite DB lives on a mounted volume (see [mounts] in fly.toml). The
+# deploy will fail to start if that volume doesn't exist yet, so check first.
+VOLUME_NAME="$(awk -F'"' '/^ *source *=/{print $2; exit}' fly.toml)"
+if [[ -n "$VOLUME_NAME" ]]; then
+  if ! flyctl volumes list --app "$APP_NAME" 2>/dev/null \
+        | awk 'NR>1{print $3}' | grep -qx "$VOLUME_NAME"; then
+    REGION="$(awk -F'"' '/^primary_region *=/{print $2; exit}' fly.toml)"
+    echo "Volume '$VOLUME_NAME' (required by fly.toml's [mounts]) does not exist."
+    read -r -p "Create it now (1GB${REGION:+ in $REGION})? [y/N] " ans
+    case "$ans" in
+      y|Y) flyctl volumes create "$VOLUME_NAME" --app "$APP_NAME" --size 1 \
+             ${REGION:+--region "$REGION"} ;;
+      *)   echo "Aborted."; exit 1 ;;
+    esac
+  fi
 fi
 
 # --- optional secret sync --------------------------------------------------

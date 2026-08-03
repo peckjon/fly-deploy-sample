@@ -13,6 +13,13 @@ yarn-error.log*
 # Lockfile — this is a sample; let users resolve their own versions
 package-lock.json
 
+# SQLite database files (local dev)
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
 # Fly
 .fly/
 

@@ -1,18 +1,28 @@
-# Fly.io configuration for the minimal sample app.
-# Stateless, scales to zero. No database — nothing to persist.
+# Fly.io configuration for the SQLite sample app.
+# Persists a single SQLite file on a mounted volume. Scales to zero — the
+# volume keeps the data while the machine is stopped.
+#
+# One-time setup before your first deploy (creates the volume the mount below
+# expects):
+#   flyctl volumes create data --size 1
 #
 # Deploy: flyctl deploy   (or ./deploy.sh)
 #
 # NOTE: `app` must be globally unique on Fly. Change it to your own name, or
 # run `flyctl launch --no-deploy --copy-config` to have Fly pick one for you.
 
-app = "fly-deploy-sample"
+app = "fly-deploy-sample-db"
 primary_region = "iad"
 
 [build]
 
 [env]
   PORT = "8000"
+  DATABASE_PATH = "/data/app.db"
+
+[mounts]
+  source = "data"
+  destination = "/data"
 
 [http_service]
   internal_port = 8000

@@ -11,3 +11,10 @@ README.md
 LICENSE
 *.log
 .DS_Store
+
+# Local SQLite database — never bake it into the image (volume holds prod data)
+data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite

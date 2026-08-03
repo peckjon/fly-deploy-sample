@@ -1,7 +1,7 @@
 {
   "name": "fly-deploy-sample",
   "version": "1.0.0",
-  "description": "Minimal stateless Fly.io sample app (Express).",
+  "description": "Minimal Fly.io sample app with a local SQLite database (Express).",
   "license": "MIT",
   "private": true,
   "main": "server.js",
@@ -10,7 +10,7 @@
     "dev": "node --watch server.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
     "express": "^4.21.2"
