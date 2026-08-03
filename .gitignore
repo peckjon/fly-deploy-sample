@@ -1,0 +1,30 @@
+# Secrets — never commit real env files
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+
+# Lockfile — this is a sample; let users resolve their own versions
+package-lock.json
+
+# Fly
+.fly/
+
+# macOS
+.DS_Store
+._*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Logs / temp
+*.log
+*.tmp

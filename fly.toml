@@ -1,0 +1,33 @@
+# Fly.io configuration for the minimal sample app.
+# Stateless, scales to zero. No database — nothing to persist.
+#
+# Deploy: flyctl deploy   (or ./deploy.sh)
+#
+# NOTE: `app` must be globally unique on Fly. Change it to your own name, or
+# run `flyctl launch --no-deploy --copy-config` to have Fly pick one for you.
+
+app = "fly-deploy-sample"
+primary_region = "iad"
+
+[build]
+
+[env]
+  PORT = "8000"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"     # scale-to-zero when idle
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [http_service.concurrency]
+    type = "requests"
+    hard_limit = 100
+    soft_limit = 80
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 256
